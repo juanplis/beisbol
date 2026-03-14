@@ -3,61 +3,78 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\League; // Importante para asociar la categoría a una liga
 use Illuminate\Http\Request;
 
 class CategoryController extends Controller
 {
-
-
     public function index()
-{
-    $categories = Category::all(); // O Category::paginate(10);
-    return view('categories.index', compact('categories'));
-}
-
-
-
-
-
-    public function show($id)
     {
-        $category = Category::findOrFail($id);
-        return response()->json($category);
+        // Cargamos la relación league para mostrar el nombre de la liga en la tabla
+        $categories = Category::with('league')->get();
+        return view('categories.index', compact('categories'));
+    }
+
+    public function create()
+    {
+        // Necesitamos enviar las ligas a la vista para el <select>
+        $leagues = League::all();
+        return view('categories.create', compact('leagues'));
     }
 
     public function store(Request $request)
     {
         $request->validate([
-            'league_id' => 'required|integer',
-            'name' => 'required|string|max:50',
-            'age_min' => 'nullable|integer',
-            'age_max' => 'nullable|integer',
-            'innings_standard' => 'nullable|integer',
+            'name'      => 'required|string|max:255',
+            'league_id' => 'required|exists:leagues,id',
+            'age_min'   => 'nullable|integer|min:0',
+            'age_max'   => 'nullable|integer|min:0',
+            'innings_standard' => 'nullable|integer|min:1',
         ]);
 
-        $category = Category::create($request->all());
-        return response()->json($category, 201);
+        Category::create($request->all());
+
+        return redirect()->route('categories.index')
+                         ->with('success', 'Categoría creada exitosamente.');
+    }
+
+    public function show($id)
+    {
+        $category = Category::with('league', 'teams')->findOrFail($id);
+        return view('categories.show', compact('category'));
     }
 
     public function edit($id)
-{
-    $category = Category::findOrFail($id);
-    return view('categories.edit', compact('category'));
-}
+    {
+        $category = Category::findOrFail($id);
+        $leagues = League::all(); // También necesario para editar la liga
+        return view('categories.edit', compact('category', 'leagues'));
+    }
 
-// Recibe los datos nuevos y los guarda en la BD
-public function update(Request $request, $id)
-{
-    $category = Category::findOrFail($id);
-    $category->update($request->all());
+    public function update(Request $request, $id)
+    {
+        $request->validate([
+            'name'      => 'required|string|max:255',
+            'league_id' => 'required|exists:leagues,id',
+        ]);
 
-    // Después de guardar, lo ideal es redirigir al índice con un mensaje de éxito
-    return redirect()->route('categories.index')->with('success', 'Categoría actualizada');
-}
+        $category = Category::findOrFail($id);
+        $category->update($request->all());
+
+        return redirect()->route('categories.index')
+                         ->with('success', 'Categoría actualizada correctamente.');
+    }
 
     public function destroy($id)
     {
-        Category::destroy($id);
-        return response()->json(null, 204);
+        $category = Category::findOrFail($id);
+        $category->delete();
+
+        return redirect()->route('categories.index')
+                         ->with('success', 'Categoría eliminada.');
     }
+
+
+
+
 }

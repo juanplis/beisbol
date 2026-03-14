@@ -9,3 +9,65 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+  /* Corregir el tamaño de los iconos de paginación */
+    .pagination svg {
+        width: 20px !important;
+        height: 20px !important;
+    }
+    .pagination nav div:first-child {
+        display: none;
+    }
+
+    /* Cambiamos el color azul de la paginación a negro */
+    .page-item.active .page-link {
+        background-color: #212529; /* Negro/Gris oscuro */
+        border-color: #212529;
+        color: rgb(0, 0, 0);
+    }
+    .page-link {
+        color: #212529; /* Números en negro */
+    }
+    .page-link:hover {
+        color: #000;
+    }
+/* ... (mantén tus @import y @theme) ... */
+
+/* ... (mantén tus @import y @theme) ... */
+
+/* Corregir el encabezado de la tabla: Texto blanco sobre fondo negro */
+.table thead th {
+    background-color: #212529 !important;
+    color: #ffffff !important; /* Texto blanco para que se lea */
+    border: none;
+}
+
+/* Forzamos que todo el contenido del cuerpo sea negro */
+.table tbody td {
+    color: #000000 !important;
+}
+
+/* Forzar que el nombre del equipo sea negro y visible */
+.badge-black-text {
+    background-color: #f0f0f0 !important; /* Un gris muy suave de fondo */
+    color: #000000 !important;           /* Negro puro */
+    font-weight: 700 !important;         /* Negrita para que resalte */
+    display: inline-block;
+    padding: 0.35em 0.65em;
+    font-size: 0.85em;
+    border-radius: 0.25rem;
+    border: 1px solid #ccc !important;   /* Borde para que se vea el límite */
+}
+
+/* Arreglo para la flecha gigante de la paginación */
+.pagination svg,
+nav[role="navigation"] svg {
+    width: 16px !important;  /* Tamaño pequeño para la flecha */
+    height: 16px !important;
+    display: inline-block;
+}
+
+/* Ocultar el bloque de texto "Showing 1 to 15..." que sale desordenado */
+nav[role="navigation"] .flex.items-center.justify-between div:first-child {
+    display: none !important;
+}

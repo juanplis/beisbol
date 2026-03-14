@@ -1,57 +1,44 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title')</title>
-    <!-- Tailwind CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <!-- Font Awesome for icons (optional) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-</head>
-<body class="bg-gray-100">
-    <div class="container mx-auto p-4">
-        @yield('content')
-    </div>
-</body>
-</html>
 
-
-<!DOCTYPE html>
-<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Mi Aplicación')</title>
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-    <!-- Agrega el enlace a Bootstrap CSS -->
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-    <!-- Puedes incluir aquí otros estilos CSS si es necesario -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            background-color: #f4f7f6;
+        }
+
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+    </style>
 </head>
+
 <body>
-    <nav class="navbar navbar-expand-lg navbar-light bg-light">
-        <a class="navbar-brand" href="{{ url('/') }}">Inicio</a>
-        <div class="collapse navbar-collapse">
-            <ul class="navbar-nav mr-auto">
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ route('categories.index') }}">Categorías</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ route('games.index') }}">Partidos</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ route('leagues.index') }}">Ligas</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ route('players.index') }}">Jugadores</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ route('teams.index') }}">Equipos</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ route('users.index') }}">Usuarios</a>
-                </li>
-            </ul>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="{{ url('/') }}">⚽ Salir</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="{{ route('categories.index') }}">Categorías</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('games.index') }}">Partidos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('leagues.index') }}">Ligas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('players.index') }}">Jugadores</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('teams.index') }}">Equipos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('users.index') }}">Usuarios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('showUploadForm') }}">Carga</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('stats.index') }}">Estadísticas</a></li>
+                </ul>
+            </div>
         </div>
     </nav>
 
@@ -59,11 +46,7 @@
         @yield('content')
     </div>
 
-    <script src="{{ asset('js/app.js') }}"></script>
-    <!-- Agrega el script de Bootstrap JS -->
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-    <!-- Puedes incluir aquí otros scripts JavaScript si es necesario -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 </html>

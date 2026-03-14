@@ -17,6 +17,9 @@ class Team extends Model
         'league_id',
     ];
 
+
+
+    
     public function category()
     {
         return $this->belongsTo(Category::class);

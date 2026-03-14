@@ -3,51 +3,102 @@
 namespace App\Http\Controllers;
 
 use App\Models\Game;
+use App\Models\Team;
+use App\Models\Player;
+use App\Models\Stats;
+use App\Models\League;
+use App\Models\Category;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class GameController extends Controller
 {
     public function index()
     {
-        $games = Game::all();
-        return  view ('games.index', compact('games'));
+        // Cargamos todas las relaciones para mostrar una tabla completa
+        $games = Game::with(['league', 'category', 'homeTeam', 'visitorTeam'])->get();
+        return view('games.index', compact('games'));
     }
 
-    public function show($id)
+    public function create()
     {
-        $game = Game::findOrFail($id);
-        return response()->json($game);
+        $leagues = League::all();
+        $categories = Category::all();
+        $teams = Team::all();
+        return view('games.create', compact('leagues', 'categories', 'teams'));
     }
 
     public function store(Request $request)
     {
         $request->validate([
-            'game_number' => 'nullable|string|max:50',
-            'league_id' => 'required|integer',
-            'category_id' => 'required|integer',
-            'game_date' => 'required|date',
-            'game_time' => 'nullable|date_format:H:i:s',
-            'field' => 'nullable|string|max:255',
-            'home_team_id' => 'required|integer',
-            'visitor_team_id' => 'required|integer',
-            'user_id' => 'nullable|integer',
+            'game_number'     => 'required|integer',
+            'league_id'       => 'required|exists:leagues,id',
+            'category_id'     => 'required|exists:categories,id',
+            'game_date'       => 'required|date',
+            'game_time'       => 'required',
+            'field'           => 'required|string|max:255',
+            'home_team_id'    => 'required|exists:teams,id',
+            'visitor_team_id' => 'required|exists:teams,id|different:home_team_id',
+        ], [
+            'visitor_team_id.different' => 'El equipo visitante debe ser diferente al local.'
         ]);
 
-        $game = Game::create($request->all());
-        return response()->json($game, 201);
+        // Creamos el juego asignando el user_id del usuario autenticado
+        $data = $request->all();
+        $data['user_id'] = Auth::id();
+
+        Game::create($data);
+
+        return redirect()->route('games.index')->with('success', 'Partido programado exitosamente.');
+    }
+
+    public function edit($id)
+    {
+        $game = Game::findOrFail($id);
+        $leagues = League::all();
+        $categories = Category::all();
+        $teams = Team::all();
+        return view('games.edit', compact('game', 'leagues', 'categories', 'teams'));
     }
 
     public function update(Request $request, $id)
     {
+        $request->validate([
+            'game_number'     => 'required|integer',
+            'league_id'       => 'required|exists:leagues,id',
+            'category_id'     => 'required|exists:categories,id',
+            'game_date'       => 'required|date',
+            'game_time'       => 'required',
+            'field'           => 'required|string|max:255',
+            'home_team_id'    => 'required|exists:teams,id',
+            'visitor_team_id' => 'required|exists:teams,id|different:home_team_id',
+        ]);
+
         $game = Game::findOrFail($id);
         $game->update($request->all());
-        return response()->json($game);
-    }
 
-    public function destroy($id)
-    {
-        Game::destroy($id);
-        return response()->json(null, 204);
+        return redirect()->route('games.index')->with('success', 'Partido actualizado.');
     }
+ public function show($id)
+{/*
+    $game = Game::with([
+        'homeTeam', 
+        'visitorTeam', 
+        'stats.player', 
+        'pitchingStats.player' // Usando el nombre corregido
+    ])->findOrFail($id);
+
+
+
+
+*/
+    // En GameController.php
+$game = Game::with([
+    'homeTeam', 
+    'visitorTeam', 
+    'stats.player.team', // <-- Agregamos .team aquí
+    'pitchingStats.player.team' // <-- Agregamos .team aquí
+])->findOrFail($id);
+    return view('games.show', compact('game'));
 }
-
+ }
